@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | HomeServe Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --dark-blue: #1e40af;
+            --light-blue: #dbeafe;
+            --accent-blue: #3b82f6;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --gray: #94a3b8;
+            --dark-gray: #475569;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --purple: #8b5cf6;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark-gray);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--dark-blue), var(--primary-blue));
+            color: var(--white);
+            padding: 30px 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .logo {
+            padding: 0 25px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--light-blue);
+        }
+
+        .logo h2 {
+            color: var(--white);
+            font-size: 1.6rem;
+        }
+
+        .nav-menu {
+            flex: 1;
+        }
+
+        .nav-menu li {
+            margin-bottom: 5px;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 25px;
+            color: rgba(255, 255, 255, 0.85);
+            transition: var(--transition);
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-left-color: var(--light-blue);
+        }
+
+        .nav-menu i {
+            width: 24px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu .badge {
+            background: var(--danger);
+            color: var(--white);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+
+        .user-profile {
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .user-info h4 {
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header-left h1 {
+            color: var(--dark-blue);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header-left p {
+            color: var(--gray);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 20px 12px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius);
+            width: 300px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .notification-btn {
+            position: relative;
+            background: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .notification-btn:hover {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--danger);
+            color: var(--white);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            color: var(--dark-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .stat-change {
+            margin-left: auto;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .positive {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .negative {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--danger);
+        }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .chart-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .chart-header h3 {
+            color: var(--dark-blue);
+            font-size: 1.3rem;
+        }
+
+        .chart-actions select {
+            padding: 8px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            background: var(--white);
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(45deg, var(--light-blue), #f0f9ff);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+
+        .chart-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Recent Bookings */
+        .recent-bookings {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h3 {
+            color: var(--dark-blue);
+            font-size: 1.3rem;
+        }
+
+        .view-all {
+            color: var(--primary-blue);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            gap: 12px;
+        }
+
+        .bookings-table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--light-gray);
+            padding: 18px 20px;
+            text-align: left;
+            color: var(--dark-gray);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .booking-id {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .service-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .status-confirmed {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-blue);
+        }
+
+        .status-inprogress {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--purple);
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-cancelled {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--danger);
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Tracking Cards */
+        .tracking-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .tracking-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tracking-steps {
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--gray);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .step.active .step-icon {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .step.completed .step-icon {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .step-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .step-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Emergency Alerts */
+        .emergency-alerts {
+            background: linear-gradient(135deg, #fee2e2, #fef2f2);
+            border: 2px solid #fecaca;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .emergency-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--danger);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .emergency-content h3 {
+            color: var(--danger);
+            margin-bottom: 10px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .action-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            background: var(--light-blue);
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        .action-card:hover .action-icon {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            z-index: 1000;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stat-change {
+                margin: 10px 0 0 0;
+            }
+            
+            .tracking-cards, .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-home"></i>
+            <h2>HomeServe Pro</h2>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="#"><i class="fas fa-calendar-check"></i> Book Service</a></li>
+            <li><a href="#"><i class="fas fa-clipboard-list"></i> My Bookings <span class="badge">3</span></a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Track Service</a></li>
+            <li><a href="#"><i class="fas fa-tools"></i> Services</a></li>
+            <li><a href="#"><i class="fas fa-user-tie"></i> Service Providers</a></li>
+            <li><a href="#"><i class="fas fa-star"></i> Reviews</a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="#"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+        </ul>
+        
+        <div class="user-profile">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-info">
+                <h4>MAHES</h4>
+                <p>Premium Member</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Welcome Back, Mahes!</h1>
+                <p>Here's what's happening with your services today</p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search bookings, services...">
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-icon" style="background: var(--primary-blue);">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalBookings">12</h3>
+                    <p>Total Bookings</p>
+                </div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 20%
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in" style="animation-delay: 0.1s;">
+                <div class="stat-icon" style="background: var(--success);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="completedServices">8</h3>
+                    <p>Completed Services</p>
+                </div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 15%
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in" style="animation-delay: 0.2s;">
+                <div class="stat-icon" style="background: var(--warning);">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="pendingServices">3</h3>
+                    <p>Pending Services</p>
+                </div>
+                <div class="stat-change negative">
+                    <i class="fas fa-arrow-down"></i> 5%
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in" style="animation-delay: 0.3s;">
+                <div class="stat-icon" style="background: var(--purple);">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalSpent">₹24,500</h3>
+                    <p>Total Spent</p>
+                </div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 32%
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <div class="chart-card fade-in">
+                <div class="chart-header">
+                    <h3>Service Bookings Overview</h3>
+                    <div class="chart-actions">
+                        <select id="timeRange">
+                            <option value="monthly">This Month</option>
+                            <option value="weekly">This Week</option>
+                            <option value="yearly">This Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-line"></i>
+                    <p>Service Bookings Chart</p>
+                    <small>Visual representation of your service bookings</small>
+                </div>
+            </div>
+            
+            <div class="chart-card fade-in" style="animation-delay: 0.1s;">
+                <div class="chart-header">
+                    <h3>Service Categories</h3>
+                </div>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-pie"></i>
+                    <p>Service Distribution</p>
+                    <small>Breakdown by service type</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Bookings -->
+        <div class="recent-bookings fade-in">
+            <div class="section-header">
+                <h3>Recent Bookings</h3>
+                <div class="view-all">
+                    View All <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="bookings-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Provider</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTable">
+                        <!-- Bookings will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Service Tracking -->
+        <div class="tracking-cards">
+            <div class="tracking-card fade-in">
+                <div class="tracking-header">
+                    <h3>Current Service</h3>
+                    <span class="status-badge status-inprogress">In Progress</span>
+                </div>
+                <p><strong>Plumbing Service</strong> - Pipe Leakage Fixing</p>
+                <p class="provider-info" style="color: var(--gray); margin: 10px 0;">
+                    <i class="fas fa-user-tie"></i> Assigned to: Sanjay Verma
+                </p>
+                
+                <div class="tracking-steps">
+                    <div class="step completed">
+                        <div class="step-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="step-info">
+                            <h4>Booking Confirmed</h4>
+                            <p>Oct 25, 10:30 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step completed">
+                        <div class="step-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="step-info">
+                            <h4>Professional Assigned</h4>
+                            <p>Oct 25, 11:15 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step active">
+                        <div class="step-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="step-info">
+                            <h4>On the Way</h4>
+                            <p>Expected 2:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="step-info">
+                            <h4>Work in Progress</h4>
+                            <p>--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="step-info">
+                            <h4>Service Completed</h4>
+                            <p>--</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="action-btn" style="width: 100%;">
+                    <i class="fas fa-phone-alt"></i> Contact Technician
+                </button>
+            </div>
+            
+            <div class="tracking-card fade-in" style="animation-delay: 0.1s;">
+                <div class="tracking-header">
+                    <h3>Upcoming Service</h3>
+                    <span class="status-badge status-confirmed">Confirmed</span>
+                </div>
+                <p><strong>Home Cleaning</strong> - Deep Cleaning</p>
+                <p class="provider-info" style="color: var(--gray); margin: 10px 0;">
+                    <i class="fas fa-user-tie"></i> Assigned to: Priya Nair
+                </p>
+                
+                <div class="service-details">
+                    <p><i class="fas fa-calendar"></i> <strong>Date:</strong> Oct 27, 2023</p>
+                    <p><i class="fas fa-clock"></i> <strong>Time:</strong> 10:00 AM - 1:00 PM</p>
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> 123, MG Road, Bangalore</p>
+                    <p><i class="fas fa-indian-rupee-sign"></i> <strong>Amount:</strong> ₹1,500</p>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="action-btn" style="flex: 1;">
+                        <i class="fas fa-edit"></i> Reschedule
+                    </button>
+                    <button class="action-btn" style="flex: 1; background: #fee2e2; color: #dc2626;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Alerts -->
+        <div class="emergency-alerts fade-in">
+            <div class="emergency-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="emergency-content">
+                <h3>Emergency Service Available 24/7</h3>
+                <p>For plumbing, electrical, or any urgent home service needs, our emergency team is ready to assist you immediately.</p>
+            </div>
+            <button class="btn" style="background: var(--danger); margin-left: auto;">
+                <i class="fas fa-phone-alt"></i> Call Emergency
+            </button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-card fade-in" onclick="quickAction('book')">
+                <div class="action-icon">
+                    <i class="fas fa-calendar-plus"></i>
+                </div>
+                <h3>Book Service</h3>
+                <p>Schedule a new service</p>
+            </div>
+            
+            <div class="action-card fade-in" style="animation-delay: 0.1s;" onclick="quickAction('track')">
+                <div class="action-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Track Service</h3>
+                <p>Check service status</p>
+            </div>
+            
+            <div class="action-card fade-in" style="animation-delay: 0.2s;" onclick="quickAction('providers')">
+                <div class="action-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Service Providers</h3>
+                <p>View professionals</p>
+            </div>
+            
+            <div class="action-card fade-in" style="animation-delay: 0.3s;" onclick="quickAction('payments')">
+                <div class="action-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Make Payment</h3>
+                <p>Pay for services</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load bookings data
+            loadBookings();
+            
+            // Initialize counters
+            updateCounters();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Animate stats
+            animateStats();
+        });
+
+        // Sample bookings data
+        const bookings = [
+            {
+                id: 'HS2023102501',
+                service: 'Plumbing',
+                subService: 'Pipe Leakage Fixing',
+                date: 'Oct 25, 2023',
+                time: '2:00 PM',
+                provider: 'Sanjay Verma',
+                amount: '₹1,200',
+                status: 'inprogress',
+                statusText: 'In Progress'
+            },
+            {
+                id: 'HS2023102402',
+                service: 'Home Cleaning',
+                subService: 'Deep Cleaning',
+                date: 'Oct 27, 2023',
+                time: '10:00 AM',
+                provider: 'Priya Nair',
+                amount: '₹1,500',
+                status: 'confirmed',
+                statusText: 'Confirmed'
+            },
+            {
+                id: 'HS2023102303',
+                service: 'Electrical',
+                subService: 'Wiring Repair',
+                date: 'Oct 23, 2023',
+                time: '11:00 AM',
+                provider: 'Vikram Singh',
+                amount: '₹2,300',
+                status: 'completed',
+                statusText: 'Completed'
+            },
+            {
+                id: 'HS2023102204',
+                service: 'Painting',
+                subService: 'Interior Painting',
+                date: 'Oct 22, 2023',
+                time: '9:00 AM',
+                provider: 'Rajesh Kumar',
+                amount: '₹8,500',
+                status: 'completed',
+                statusText: 'Completed'
+            },
+            {
+                id: 'HS2023102105',
+                service: 'Carpentry',
+                subService: 'Furniture Repair',
+                date: 'Oct 21, 2023',
+                time: '3:00 PM',
+                provider: 'Amit Sharma',
+                amount: '₹1,800',
+                status: 'completed',
+                statusText: 'Completed'
+            }
+        ];
+
+        // Load bookings to table
+        function loadBookings() {
+            const tableBody = document.getElementById('bookingsTable');
+            tableBody.innerHTML = '';
+            
+            bookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="booking-id">${booking.id}</td>
+                    <td>
+                        <div><strong>${booking.service}</strong></div>
+                        <small style="color: var(--gray);">${booking.subService}</small>
+                    </td>
+                    <td>
+                        <div>${booking.date}</div>
+                        <small style="color: var(--gray);">${booking.time}</small>
+                    </td>
+                    <td>${booking.provider}</td>
+                    <td><strong>${booking.amount}</strong></td>
+                    <td>
+                        <span class="status-badge status-${booking.status}">
+                            ${booking.statusText}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="action-btn" onclick="viewBooking('${booking.id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Update counters
+        function updateCounters() {
+            // In real app, these would come from API
+            document.getElementById('totalBookings').textContent = bookings.length;
+            document.getElementById('completedServices').textContent = 
+                bookings.filter(b => b.status === 'completed').length;
+            document.getElementById('pendingServices').textContent = 
+                bookings.filter(b => b.status === 'confirmed' || b.status === 'inprogress').length;
+            
+            // Calculate total spent
+            const totalSpent = bookings
+                .filter(b => b.status === 'completed')
+                .reduce((sum, booking) => {
+                    const amount = parseInt(booking.amount.replace('₹', '').replace(',', ''));
+                    return sum + (isNaN(amount) ? 0 : amount);
+                }, 0);
+            
+            document.getElementById('totalSpent').textContent = 
+                '₹' + totalSpent.toLocaleString('en-IN');
+        }
+
+        // Animate stats
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-info h3');
+            statNumbers.forEach(stat => {
+                const originalText = stat.textContent;
+                stat.textContent = '0';
+                
+                let start = 0;
+                const end = originalText.replace(/[^0-9]/g, '');
+                const duration = 2000;
+                const increment = end / (duration / 16);
+                
+                const timer = setInterval(() => {
+                    start += increment;
+                    if (originalText.includes('₹')) {
+                        stat.textContent = '₹' + Math.floor(start).toLocaleString('en-IN');
+                    } else {
+                        stat.textContent = Math.floor(start);
+                    }
+                    
+                    if (start >= end) {
+                        stat.textContent = originalText;
+                        clearInterval(timer);
+                    }
+                }, 16);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Mobile toggle
+            document.getElementById('mobileToggle').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+            
+            // Notification button
+            document.querySelector('.notification-btn').addEventListener('click', function() {
+                showNotifications();
+            });
+            
+            // Time range selector
+            document.getElementById('timeRange').addEventListener('change', function() {
+                updateChart(this.value);
+            });
+            
+            // View all bookings
+            document.querySelector('.view-all').addEventListener('click', function() {
+                alert('Viewing all bookings...');
+                // In real app, navigate to bookings page
+            });
+            
+            // Emergency call button
+            document.querySelector('.emergency-alerts .btn').addEventListener('click', function() {
+                if (confirm('Call emergency helpline? We are available 24/7!')) {
+                    window.location.href = 'tel:+919876543210';
+                }
+            });
+            
+            // Search functionality
+            document.querySelector('.search-box input').addEventListener('input', function(e) {
+                searchBookings(e.target.value);
+            });
+        }
+
+        // Quick actions
+        function quickAction(action) {
+            switch(action) {
+                case 'book':
+                    alert('Redirecting to booking page...');
+                    // window.location.href = 'book-service.html';
+                    break;
+                case 'track':
+                    alert('Opening service tracking...');
+                    break;
+                case 'providers':
+                    alert('Showing service providers...');
+                    break;
+                case 'payments':
+                    alert('Opening payment gateway...');
+                    break;
+            }
+        }
+
+        // View booking details
+        function viewBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking) {
+                alert(`Booking Details:\n\nID: ${booking.id}\nService: ${booking.service}\nSub-Service: ${booking.subService}\nDate: ${booking.date}\nTime: ${booking.time}\nProvider: ${booking.provider}\nAmount: ${booking.amount}\nStatus: ${booking.statusText}`);
+            }
+        }
+
+        // Search bookings
+        function searchBookings(query) {
+            const filteredBookings = bookings.filter(booking => 
+                booking.id.toLowerCase().includes(query.toLowerCase()) ||
+                booking.service.toLowerCase().includes(query.toLowerCase()) ||
+                booking.subService.toLowerCase().includes(query.toLowerCase()) ||
+                booking.provider.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            const tableBody = document.getElementById('bookingsTable');
+            tableBody.innerHTML = '';
+            
+            if (filteredBookings.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                            No bookings found matching "${query}"
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            filteredBookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="booking-id">${booking.id}</td>
+                    <td>
+                        <div><strong>${booking.service}</strong></div>
+                        <small style="color: var(--gray);">${booking.subService}</small>
+                    </td>
+                    <td>
+                        <div>${booking.date}</div>
+                        <small style="color: var(--gray);">${booking.time}</small>
+                    </td>
+                    <td>${booking.provider}</td>
+                    <td><strong>${booking.amount}</strong></td>
+                    <td>
+                        <span class="status-badge status-${booking.status}">
+                            ${booking.statusText}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="action-btn" onclick="viewBooking('${booking.id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Show notifications
+        function showNotifications() {
+            const notifications = [
+                { id: 1, text: 'Your plumbing service is confirmed for today at 2:00 PM', time: '10 min ago', read: false },
+                { id: 2, text: 'Payment of ₹1,200 received for plumbing service', time: '1 hour ago', read: false },
+                { id: 3, text: 'New review received for your home cleaning service', time: '2 hours ago', read: true },
+                { id: 4, text: 'Upcoming service: Home cleaning tomorrow at 10:00 AM', time: '5 hours ago', read: true },
+                { id: 5, text: 'Welcome to HomeServe Pro! Get 20% off on your first service', time: '1 day ago', read: true }
+            ];
+            
+            const unreadCount = notifications.filter(n => !n.read).length;
+            
+            let notificationHTML = `
+                <div style="background: white; border-radius: 10px; box-shadow: var(--shadow-lg); padding: 20px; width: 350px; position: absolute; top: 60px; right: 0; z-index: 1000;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: var(--dark-blue);">Notifications</h3>
+                        <span style="background: var(--primary-blue); color: white; padding: 3px 10px; border-radius: 20px; font-size: 0.9rem;">
+                            ${unreadCount} new
+                        </span>
+                    </div>
+            `;
+            
+            notifications.forEach(notif => {
+                notificationHTML += `
+                    <div style="padding: 15px; border-bottom: 1px solid #e2e8f0; ${!notif.read ? 'background: var(--light-blue);' : ''}">
+                        <p style="margin-bottom: 5px;">${notif.text}</p>
+                        <small style="color: var(--gray);">${notif.time}</small>
+                    </div>
+                `;
+            });
+            
+            notificationHTML += `
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button class="action-btn" style="width: 100%;" onclick="clearNotifications()">
+                            <i class="fas fa-check-circle"></i> Mark All as Read
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Remove existing notification popup
+            const existingPopup = document.querySelector('.notification-popup');
+            if (existingPopup) {
+                existingPopup.remove();
+            }
+            
+            // Create and show new popup
+            const popup = document.createElement('div');
+            popup.className = 'notification-popup';
+            popup.innerHTML = notificationHTML;
+            document.querySelector('.header-right').appendChild(popup);
+            
+            // Close popup when clicking outside
+            setTimeout(() => {
+                document.addEventListener('click', function closePopup(e) {
+                    if (!popup.contains(e.target) && !document.querySelector('.notification-btn').contains(e.target)) {
+                        popup.remove();
+                        document.removeEventListener('click', closePopup);
+                    }
+                });
+            }, 100);
+        }
+
+        // Clear notifications
+        function clearNotifications() {
+            document.querySelector('.notification-badge').textContent = '0';
+            const popup = document.querySelector('.notification-popup');
+            if (popup) popup.remove();
+            alert('All notifications marked as read!');
+        }
+
+        // Update chart based on time range
+        function updateChart(timeRange) {
+            const chartPlaceholder = document.querySelector('.chart-placeholder');
+            const messages = {
+                monthly: 'Monthly bookings chart loaded',
+                weekly: 'Weekly bookings chart loaded',
+                yearly: 'Yearly bookings chart loaded'
+            };
+            
+            chartPlaceholder.innerHTML = `
+                <i class="fas fa-chart-line" style="animation: bounce 1s infinite;"></i>
+                <p>${messages[timeRange]}</p>
+                <small>Data for ${timeRange} period</small>
+            `;
+            
+            // Add bounce animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes bounce {
+                    0%, 100% { transform: translateY(0); }
+                    50% { transform: translateY(-10px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            setTimeout(() => {
+                chartPlaceholder.querySelector('i').style.animation = 'none';
+                style.remove();
+            }, 2000);
+        }
+
+        // Add service status update simulation
+        function simulateServiceUpdate() {
+            setInterval(() => {
+                const statusBadges = document.querySelectorAll('.status-badge');
+                statusBadges.forEach(badge => {
+                    if (badge.classList.contains('status-inprogress')) {
+                        // Simulate status change
+                        const random = Math.random();
+                        if (random > 0.7) {
+                            badge.textContent = 'Completed';
+                            badge.className = 'status-badge status-completed';
+                        }
+                    }
+                });
+            }, 30000); // Every 30 seconds
+        }
+
+        // Initialize service simulation
+        simulateServiceUpdate();
+    </script>
+</body>
+</html>
